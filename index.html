@@ -174,61 +174,24 @@
         <div class="lg:py-2.5 lg:px-3 italic flex items-center">Ejemplos de terreno y tiempo para probar</div>
       </div>
 
-      <!-- Contenedor de las 3 categorías fijas -->
-      <div id="categoriesContainer" class="divide-y divide-slate-200 rounded-b-xl overflow-hidden"></div>
+      <!-- Filas fijas de stakeholders -->
+      <div id="stakeholdersContainer" class="divide-y divide-slate-200 rounded-b-xl overflow-hidden"></div>
     </section>
 
-    <!-- Paso 3: Relato construido + Pregunta obligatoria -->
+    <!-- Pregunta obligatoria de cierre + envío -->
     <section class="bg-white rounded-xl shadow-xs border border-slate-200 overflow-hidden">
-      <div class="p-5 space-y-4">
-        <h2 class="text-base sm:text-lg font-bold text-[#1B2A4A] tracking-tight">
-          Partimos del relato que construimos
-        </h2>
-
-        <!-- 3 Tarjetas del relato -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-          <div class="rounded-xl bg-[#EEF2F6] p-4">
-            <div class="text-xs font-bold uppercase tracking-wide text-amber-600 mb-1.5">
-              POR QUÉ AHORA
-            </div>
-            <p class="text-xs text-[#1B2A4A] leading-relaxed">
-              Somos referentes, pero si no somos más eficientes nos quedaremos atrás y el cliente no nos elegirá.
-            </p>
-          </div>
-
-          <div class="rounded-xl bg-[#EEF2F6] p-4">
-            <div class="text-xs font-bold uppercase tracking-wide text-amber-600 mb-1.5">
-              PARA QUÉ
-            </div>
-            <p class="text-xs text-[#1B2A4A] leading-relaxed">
-              Más tiempo para pensar, información fidedigna para adelantarnos, más colaboración y mejor servicio.
-            </p>
-          </div>
-
-          <div class="rounded-xl bg-[#EEF2F6] p-4">
-            <div class="text-xs font-bold uppercase tracking-wide text-amber-600 mb-1.5">
-              QUÉ HAREMOS
-            </div>
-            <p class="text-xs text-[#1B2A4A] leading-relaxed">
-              Una forma sistemática de innovar, con la tecnología como habilitador. Nadie lo hace solo.
-            </p>
-          </div>
-        </div>
-
-        <!-- Pregunta obligatoria -->
-        <div class="pt-2 border-t border-slate-100">
-          <label for="queCambiar" class="block text-xs font-semibold text-[#1B2A4A] mb-1.5">
-            3. ¿Qué es lo que vamos a cambiar? <span class="text-rose-500">*</span>
-          </label>
-          <textarea
-            id="queCambiar"
-            rows="3"
-            required
-            oninput="this.classList.remove('border-rose-500','ring-2','ring-rose-200')"
-            placeholder="Describe brevemente qué es lo que vamos a cambiar..."
-            class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs resize-y focus:outline-none focus:ring-2 focus:ring-[#1B2A4A]/20 focus:border-[#1B2A4A]"
-          ></textarea>
-        </div>
+      <div class="p-5">
+        <label for="queCambiar" class="block text-xs font-semibold text-[#1B2A4A] mb-1.5">
+          3. ¿Qué es lo que vamos a cambiar? <span class="text-rose-500">*</span>
+        </label>
+        <textarea
+          id="queCambiar"
+          rows="3"
+          required
+          oninput="this.classList.remove('border-rose-500','ring-2','ring-rose-200')"
+          placeholder="Describe brevemente qué es lo que vamos a cambiar..."
+          class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs resize-y focus:outline-none focus:ring-2 focus:ring-[#1B2A4A]/20 focus:border-[#1B2A4A]"
+        ></textarea>
       </div>
 
       <!-- Pie con envío -->
@@ -290,54 +253,11 @@
   <script>
     const WEBHOOK_URL = "https://bbc9510525b34bc0a2754ed9dc8b02.24.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/28/workflows/a0d70a33caf546d49a039dfafe6c1cf1/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=JDTqKyBCNN3tKe2iaNwRMlK0FWgfH3f2sGbouT54FRc";
 
-    const CATEGORIES = [
-      {
-        id: "obras",
-        label: "1.- Obras",
-        badgeClass: "bg-sky-200/80 text-sky-900",
-        headerBg: "bg-sky-100/75 hover:bg-sky-100",
-        rowBg: "bg-sky-50/45",
-        footerBg: "bg-sky-50/70",
-        dividerClass: "lg:divide-sky-200/70",
-        rowBorderClass: "divide-sky-200/70",
-        stakeholders: [
-          "Jefaturas de obra",
-          "Mano de obra directa",
-          "Mano de obra indirecta (supervisor, capataz)"
-        ]
-      },
-      {
-        id: "oficina",
-        label: "2.- Oficina Central (UN)",
-        badgeClass: "bg-indigo-200/80 text-indigo-900",
-        headerBg: "bg-indigo-100/75 hover:bg-indigo-100",
-        rowBg: "bg-indigo-50/45",
-        footerBg: "bg-indigo-50/70",
-        dividerClass: "lg:divide-indigo-200/70",
-        rowBorderClass: "divide-indigo-200/70",
-        stakeholders: [
-          "Gerente general (UN)",
-          "Liderazgo (jefaturas, gerentes, subgerentes, jefes de obra)",
-          "Business Partner",
-          "Gerencia (líderes y equipos)",
-          "Equipos de: seguridad, innovación"
-        ]
-      },
-      {
-        id: "corporativo",
-        label: "3.- Corporativo",
-        badgeClass: "bg-slate-300/80 text-slate-900",
-        headerBg: "bg-slate-200/75 hover:bg-slate-200",
-        rowBg: "bg-slate-100/60",
-        footerBg: "bg-slate-100/90",
-        dividerClass: "lg:divide-slate-200",
-        rowBorderClass: "divide-slate-200",
-        stakeholders: [
-          "Gerentes corporativos",
-          "GITD",
-          "Jefaturas y profesionales"
-        ]
-      }
+    const STAKEHOLDERS = [
+      "Gerentes generales y gerentes de primera línea",
+      "Profesionales y mandos medios",
+      "Trabajadores y subcontratistas",
+      "Clientes"
     ];
 
     const ADKAR_HOY = [
@@ -365,46 +285,24 @@
       chevron.classList.toggle("rotate-180");
     }
 
-    function toggleCategory(categoryId) {
-      const body = document.getElementById(`cat-body-${categoryId}`);
-      const chevron = document.getElementById(`cat-chevron-${categoryId}`);
-      body.classList.toggle("hidden");
-      chevron.classList.toggle("-rotate-90");
-    }
-
-    function expandCategory(categoryId) {
-      const body = document.getElementById(`cat-body-${categoryId}`);
-      const chevron = document.getElementById(`cat-chevron-${categoryId}`);
-      if (body && body.classList.contains("hidden")) {
-        body.classList.remove("hidden");
-        chevron.classList.remove("-rotate-90");
-      }
-    }
-
     function buildOptions(options) {
       return `<option value="" disabled selected>Seleccionar...</option>` +
         options.map(opt => `<option value="${opt}">${opt}</option>`).join("");
     }
 
-    function createRowElement(cat, stakeholderName, isCustom = false) {
+    function createRowElement(stakeholderName) {
       const wrapper = document.createElement("div");
-      wrapper.className = `data-row ${cat.rowBg} transition`;
-      wrapper.dataset.catId = cat.id;
-      wrapper.dataset.nivel = cat.label;
+      wrapper.className = "data-row bg-white transition";
+      wrapper.dataset.nivel = "General";
       wrapper.dataset.stakeholder = stakeholderName;
 
       wrapper.innerHTML = `
-        <div class="main-row p-3.5 lg:p-0 transition grid grid-cols-1 gap-2.5 lg:gap-0 lg:grid-cols-[1.5fr_74px_1.85fr_1.15fr_1.15fr_1.85fr] lg:divide-x ${cat.dividerClass} items-stretch">
+        <div class="main-row p-3.5 lg:p-0 transition grid grid-cols-1 gap-2.5 lg:gap-0 lg:grid-cols-[1.5fr_74px_1.85fr_1.15fr_1.15fr_1.85fr] lg:divide-x lg:divide-slate-200 items-stretch">
           <!-- Stakeholder -->
           <div class="lg:py-2.5 lg:px-3.5 flex items-center justify-between gap-2">
             <div class="text-xs font-semibold text-[#1B2A4A] leading-snug">
               ${stakeholderName}
-              ${isCustom ? '<span class="ml-1 text-[9px] font-normal px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800">Agregado</span>' : ''}
             </div>
-            ${isCustom ? `
-              <button type="button" onclick="this.closest('.data-row').remove()" title="Quitar stakeholder"
-                class="text-slate-400 hover:text-rose-600 font-bold text-base w-6 h-6 rounded hover:bg-rose-50 transition cursor-pointer flex items-center justify-center shrink-0">&times;</button>
-            ` : ''}
           </div>
 
           <!-- Casilla No aplica -->
@@ -496,75 +394,11 @@
       hideStatus();
     }
 
-    function addCustomToCategory(categoryId) {
-      const cat = CATEGORIES.find(c => c.id === categoryId);
-      const input = document.getElementById(`custom-input-${categoryId}`);
-      const name = input.value.trim();
-      if (!name) {
-        showStatus(`Escribe el nombre del nuevo stakeholder para ${cat.label}.`, "error");
-        input.focus();
-        return;
-      }
-
-      const listContainer = document.getElementById(`rows-${categoryId}`);
-      listContainer.appendChild(createRowElement(cat, name, true));
-      input.value = "";
-      hideStatus();
-    }
-
-    function renderInitialTable() {
-      const container = document.getElementById("categoriesContainer");
+    function renderStakeholders() {
+      const container = document.getElementById("stakeholdersContainer");
       container.innerHTML = "";
-
-      CATEGORIES.forEach(cat => {
-        const section = document.createElement("div");
-
-        section.innerHTML = `
-          <!-- Encabezado de categoría colapsable -->
-          <button
-            type="button"
-            onclick="toggleCategory('${cat.id}')"
-            class="w-full ${cat.headerBg} px-3.5 py-2.5 border-b border-slate-200/80 flex items-center justify-between transition cursor-pointer text-left"
-          >
-            <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md ${cat.badgeClass}">
-              ${cat.label}
-            </span>
-            <svg id="cat-chevron-${cat.id}" class="w-4 h-4 text-slate-600 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-            </svg>
-          </button>
-
-          <!-- Cuerpo colapsable (expandido al inicio) -->
-          <div id="cat-body-${cat.id}">
-            <!-- Filas de esta categoría -->
-            <div id="rows-${cat.id}" class="divide-y ${cat.rowBorderClass}"></div>
-
-            <!-- Barra para agregar otro en esta categoría -->
-            <div class="px-3.5 py-2 ${cat.footerBg} border-t border-slate-200/70 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-              <input
-                type="text"
-                id="custom-input-${cat.id}"
-                placeholder="+ Agregar otro stakeholder en ${cat.label}..."
-                onkeydown="if(event.key==='Enter'){ event.preventDefault(); addCustomToCategory('${cat.id}'); }"
-                class="flex-1 max-w-md rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-[#1B2A4A]/20 focus:border-[#1B2A4A]"
-              />
-              <button
-                type="button"
-                onclick="addCustomToCategory('${cat.id}')"
-                class="px-3.5 py-1.5 rounded-lg border border-[#1B2A4A]/30 text-[#1B2A4A] bg-white hover:bg-[#1B2A4A] hover:text-white text-xs font-medium transition cursor-pointer shrink-0 self-start sm:self-auto"
-              >
-                + Agregar
-              </button>
-            </div>
-          </div>
-        `;
-
-        container.appendChild(section);
-
-        const rowsDiv = section.querySelector(`#rows-${cat.id}`);
-        cat.stakeholders.forEach(st => {
-          rowsDiv.appendChild(createRowElement(cat, st, false));
-        });
+      STAKEHOLDERS.forEach(st => {
+        container.appendChild(createRowElement(st));
       });
     }
 
@@ -580,7 +414,7 @@
       queCambiarEl.classList.remove("border-rose-500", "ring-2", "ring-rose-200");
 
       hideStatus();
-      renderInitialTable();
+      renderStakeholders();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -601,11 +435,8 @@
       const rows = document.querySelectorAll(".data-row");
       const items = [];
       let hasError = false;
-      let firstErrorEl = null;
-      let firstErrorCatId = null;
 
       rows.forEach(row => {
-        const catId = row.dataset.catId;
         const nivel = row.dataset.nivel;
         const stakeholder = row.dataset.stakeholder;
         const isNA = row.querySelector('[name="noAplica"]').checked;
@@ -615,10 +446,6 @@
           const reason = reasonEl.value.trim();
           if (!reason) {
             reasonEl.classList.add("border-rose-500", "ring-2", "ring-rose-200");
-            if (!firstErrorEl) {
-              firstErrorEl = reasonEl;
-              firstErrorCatId = catId;
-            }
             hasError = true;
           }
           items.push({
@@ -639,18 +466,10 @@
 
           if (!adkarHoyEl.value) {
             adkarHoyEl.classList.add("border-rose-500", "ring-2", "ring-rose-200");
-            if (!firstErrorEl) {
-              firstErrorEl = adkarHoyEl;
-              firstErrorCatId = catId;
-            }
             hasError = true;
           }
           if (!adkarObjetivoEl.value) {
             adkarObjetivoEl.classList.add("border-rose-500", "ring-2", "ring-rose-200");
-            if (!firstErrorEl) {
-              firstErrorEl = adkarObjetivoEl;
-              firstErrorCatId = catId;
-            }
             hasError = true;
           }
 
@@ -669,12 +488,10 @@
 
       if (!queCambiar) {
         queCambiarEl.classList.add("border-rose-500", "ring-2", "ring-rose-200");
-        if (!firstErrorEl) firstErrorEl = queCambiarEl;
         hasError = true;
       }
 
       if (hasError) {
-        if (firstErrorCatId) expandCategory(firstErrorCatId);
         showStatus("Completa los campos obligatorios marcados en rojo (Nivel ADKAR hoy, ¿Dónde queremos que esté?, motivo de 'No aplica' y '¿Qué es lo que vamos a cambiar?').", "error");
         return null;
       }
@@ -779,7 +596,7 @@
       }
     }
 
-    renderInitialTable();
+    renderStakeholders();
   </script>
 </body>
 </html>
