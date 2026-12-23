@@ -115,10 +115,9 @@
 
     <!-- Paso 2: Tabla corporativa + subtabla Likert -->
     <section class="bg-white rounded-xl border border-slate-200 overflow-visible">
-      <!-- Encabezado escritorio fijo -->
-      <div class="hidden lg:grid lg:grid-cols-[1.45fr_76px_1.8fr_1.15fr_1.15fr_1.8fr] sticky top-0 z-20 rounded-t-xl bg-[#1B2A4A] text-white text-xs font-semibold lg:divide-x lg:divide-white/15">
+      <!-- Encabezado escritorio fijo (5 columnas) -->
+      <div class="hidden lg:grid lg:grid-cols-[1.5fr_1.85fr_1.2fr_1.2fr_1.85fr] sticky top-0 z-20 rounded-t-xl bg-[#1B2A4A] text-white text-xs font-semibold lg:divide-x lg:divide-white/15">
         <div class="py-3 px-4 flex items-center">2. Stakeholder</div>
-        <div class="py-3 px-2 flex items-center justify-center text-center">No aplica</div>
         <div class="py-3 px-3.5 flex items-center">¿Qué sabe o piensa hoy?</div>
         <div class="py-3 px-3.5 flex items-center">ADKAR hoy <span class="text-amber-300 ml-1">*</span></div>
         <div class="py-3 px-3.5 flex items-center">ADKAR objetivo <span class="text-amber-300 ml-1">*</span></div>
@@ -126,12 +125,11 @@
       </div>
 
       <!-- Fila de ejemplo -->
-      <div class="bg-[#FEF9EC] text-slate-700 border-b border-amber-200/80 p-3.5 lg:p-0 lg:grid lg:grid-cols-[1.45fr_76px_1.8fr_1.15fr_1.15fr_1.8fr] lg:divide-x lg:divide-amber-200/70 text-xs">
+      <div class="bg-[#FEF9EC] text-slate-700 border-b border-amber-200/80 p-3.5 lg:p-0 lg:grid lg:grid-cols-[1.5fr_1.85fr_1.2fr_1.2fr_1.85fr] lg:divide-x lg:divide-amber-200/70 text-xs">
         <div class="lg:py-2.5 lg:px-4 flex items-center gap-2">
           <span class="px-1.5 py-0.5 rounded text-[9px] font-bold uppercase bg-amber-200/90 text-amber-900">Ejemplo</span>
           <span class="font-medium italic text-slate-700">Jefes de obra</span>
         </div>
-        <div class="hidden lg:flex items-center justify-center text-slate-400">—</div>
         <div class="lg:py-2.5 lg:px-3.5 italic flex items-center">Ve la innovación como algo corporativo, lejano a la obra</div>
         <div class="lg:py-2.5 lg:px-3.5 italic flex items-center">Conciencia</div>
         <div class="lg:py-2.5 lg:px-3.5 italic flex items-center">Habilidad</div>
@@ -144,7 +142,7 @@
       <!-- Pie con envío -->
       <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 rounded-b-xl flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         <p class="text-[11px] text-slate-600">
-          <span class="text-rose-600 font-bold">*</span> Obligatorios: <strong>Nombre y Apellido</strong>, <strong>ADKAR hoy</strong>, <strong>ADKAR objetivo</strong> y <strong>escala 1–5</strong> (o motivo de <strong>No aplica</strong>).
+          <span class="text-rose-600 font-bold">*</span> Obligatorios: <strong>Nombre y Apellido</strong>, <strong>ADKAR hoy</strong>, <strong>ADKAR objetivo</strong> y <strong>escala 1–5</strong>.
         </p>
 
         <button
@@ -256,12 +254,6 @@
       if (!row) return;
       const badge = row.querySelector(".likert-progress");
       if (!badge) return;
-      const isNA = row.querySelector('[name="noAplica"]').checked;
-      if (isNA) {
-        badge.textContent = "No aplica";
-        badge.className = "likert-progress text-[10px] font-semibold px-2 py-0.5 rounded bg-amber-100 text-amber-800";
-        return;
-      }
       let count = 0;
       LIKERT_ITEMS.forEach(item => {
         if (row.querySelector(`input[name="likert_${rowIndex}_${item.key}"]:checked`)) count++;
@@ -291,9 +283,9 @@
                     name="likert_${rowIndex}_${item.key}"
                     value="${num}"
                     onchange="clearLikertError(this); updateLikertProgress(${rowIndex});"
-                    class="peer sr-only adkar-field"
+                    class="peer sr-only"
                   />
-                  <span class="w-8 h-7 text-xs font-semibold text-slate-700 flex items-center justify-center transition hover:bg-slate-200/70 peer-checked:bg-[#1B2A4A] peer-checked:text-white peer-disabled:opacity-40 peer-disabled:cursor-not-allowed">
+                  <span class="w-8 h-7 text-xs font-semibold text-slate-700 flex items-center justify-center transition hover:bg-slate-200/70 peer-checked:bg-[#1B2A4A] peer-checked:text-white">
                     ${num}
                   </span>
                 </label>
@@ -338,7 +330,7 @@
       wrapper.dataset.index = rowIndex;
 
       wrapper.innerHTML = `
-        <div class="main-row p-4 lg:p-0 transition grid grid-cols-1 gap-3 lg:gap-0 lg:grid-cols-[1.45fr_76px_1.8fr_1.15fr_1.15fr_1.8fr] lg:divide-x lg:divide-slate-200 items-stretch">
+        <div class="main-row p-4 lg:p-0 transition grid grid-cols-1 gap-3 lg:gap-0 lg:grid-cols-[1.5fr_1.85fr_1.2fr_1.2fr_1.85fr] lg:divide-x lg:divide-slate-200 items-stretch">
           <div class="lg:py-3 lg:px-4 flex flex-col justify-center gap-1">
             <div class="flex items-center gap-2">
               <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${st.pillClass}">${codeNum} / ${String(total).padStart(2, "0")}</span>
@@ -347,36 +339,28 @@
             <div class="text-xs font-semibold text-[#1B2A4A] leading-snug">${st.name}</div>
           </div>
 
-          <div class="lg:py-3 lg:px-2 flex lg:justify-center items-center gap-2">
-            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
-              <input type="checkbox" name="noAplica" onchange="toggleNoAplica(this)"
-                class="w-4 h-4 rounded accent-[#1B2A4A] cursor-pointer" />
-              <span class="lg:hidden text-xs font-medium text-slate-600">No aplica</span>
-            </label>
-          </div>
-
           <div class="lg:p-2.5 flex items-center">
             <textarea name="piensa" rows="1" placeholder="Percepción actual..."
-              class="adkar-field w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs resize-y focus:outline-none focus:ring-2 focus:ring-[#1B2A4A]/15 focus:border-[#1B2A4A] disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed"></textarea>
+              class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs resize-y focus:outline-none focus:ring-2 focus:ring-[#1B2A4A]/15 focus:border-[#1B2A4A]"></textarea>
           </div>
 
           <div class="lg:p-2.5 flex items-center">
             <select name="adkarHoy" onchange="this.classList.remove('border-rose-500','ring-2','ring-rose-200')"
-              class="adkar-field w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-[#1B2A4A]/15 focus:border-[#1B2A4A] disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed">
+              class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-[#1B2A4A]/15 focus:border-[#1B2A4A]">
               ${buildOptions(ADKAR_HOY)}
             </select>
           </div>
 
           <div class="lg:p-2.5 flex items-center">
             <select name="adkarObjetivo" onchange="this.classList.remove('border-rose-500','ring-2','ring-rose-200')"
-              class="adkar-field w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-[#1B2A4A]/15 focus:border-[#1B2A4A] disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed">
+              class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-[#1B2A4A]/15 focus:border-[#1B2A4A]">
               ${buildOptions(ADKAR_OBJETIVO)}
             </select>
           </div>
 
           <div class="lg:p-2.5 flex items-center">
             <textarea name="necesita" rows="1" placeholder="Acciones o apoyo requerido..."
-              class="adkar-field w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs resize-y focus:outline-none focus:ring-2 focus:ring-[#1B2A4A]/15 focus:border-[#1B2A4A] disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed"></textarea>
+              class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs resize-y focus:outline-none focus:ring-2 focus:ring-[#1B2A4A]/15 focus:border-[#1B2A4A]"></textarea>
           </div>
         </div>
 
@@ -384,52 +368,9 @@
         <div class="likert-section bg-slate-50/75 border-t border-slate-200 px-4 py-3">
           ${buildLikertSubtable(st, rowIndex)}
         </div>
-
-        <!-- Motivo No aplica -->
-        <div class="na-reason-box hidden px-4 py-3 bg-amber-50 border-t border-amber-200">
-          <div class="flex flex-col sm:flex-row sm:items-center gap-2">
-            <label class="text-xs font-semibold text-amber-900 shrink-0">
-              ¿Por qué no aplica "${st.name}"? <span class="text-rose-600">*</span>
-            </label>
-            <input type="text" name="naReason"
-              oninput="this.classList.remove('border-rose-500','ring-2','ring-rose-200')"
-              placeholder="Indica brevemente el motivo..."
-              class="flex-1 rounded-lg border border-amber-300 bg-white px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-amber-400/30 focus:border-amber-500" />
-          </div>
-        </div>
       `;
 
       return wrapper;
-    }
-
-    function toggleNoAplica(checkbox) {
-      const row = checkbox.closest(".data-row");
-      const rowIndex = row.dataset.index;
-      const fields = row.querySelectorAll(".adkar-field");
-      const likertSection = row.querySelector(".likert-section");
-      const reasonBox = row.querySelector(".na-reason-box");
-      const reasonInput = row.querySelector('[name="naReason"]');
-
-      if (checkbox.checked) {
-        fields.forEach(f => {
-          f.disabled = true;
-          f.classList.remove("border-rose-500", "ring-2", "ring-rose-200");
-        });
-        row.querySelectorAll(".likert-item").forEach(el => {
-          el.classList.remove("bg-rose-50", "ring-1", "ring-inset", "ring-rose-400");
-        });
-        likertSection.classList.add("opacity-45");
-        reasonBox.classList.remove("hidden");
-        reasonInput.focus();
-      } else {
-        fields.forEach(f => f.disabled = false);
-        likertSection.classList.remove("opacity-45");
-        reasonBox.classList.add("hidden");
-        reasonInput.value = "";
-        reasonInput.classList.remove("border-rose-500", "ring-2", "ring-rose-200");
-      }
-      updateLikertProgress(rowIndex);
-      hideStatus();
     }
 
     function renderStakeholders() {
@@ -468,76 +409,51 @@
         const idx = row.dataset.index;
         const nivel = row.dataset.nivel;
         const stakeholder = row.dataset.stakeholder;
-        const isNA = row.querySelector('[name="noAplica"]').checked;
 
-        if (isNA) {
-          const reasonEl = row.querySelector('[name="naReason"]');
-          const reason = reasonEl.value.trim();
-          if (!reason) {
-            reasonEl.classList.add("border-rose-500", "ring-2", "ring-rose-200");
-            hasError = true;
-          }
-          items.push({
-            responsable,
-            area: "",
-            nivel,
-            stakeholder,
-            piensa: `NO APLICA: ${reason}`,
-            adkarHoy: "No aplica",
-            adkarObjetivo: "No aplica",
-            necesita: "",
-            awareness: "No aplica",
-            desire: "No aplica",
-            knowledge: "No aplica",
-            ability: "No aplica",
-            reinforcement: "No aplica"
-          });
-        } else {
-          const piensaEl = row.querySelector('[name="piensa"]');
-          const adkarHoyEl = row.querySelector('[name="adkarHoy"]');
-          const adkarObjetivoEl = row.querySelector('[name="adkarObjetivo"]');
-          const necesitaEl = row.querySelector('[name="necesita"]');
+        const piensaEl = row.querySelector('[name="piensa"]');
+        const adkarHoyEl = row.querySelector('[name="adkarHoy"]');
+        const adkarObjetivoEl = row.querySelector('[name="adkarObjetivo"]');
+        const necesitaEl = row.querySelector('[name="necesita"]');
 
-          if (!adkarHoyEl.value) {
-            adkarHoyEl.classList.add("border-rose-500", "ring-2", "ring-rose-200");
-            hasError = true;
-          }
-          if (!adkarObjetivoEl.value) {
-            adkarObjetivoEl.classList.add("border-rose-500", "ring-2", "ring-rose-200");
-            hasError = true;
-          }
-
-          const likertValues = {};
-          LIKERT_ITEMS.forEach(item => {
-            const checked = row.querySelector(`input[name="likert_${idx}_${item.key}"]:checked`);
-            const groupContainer = row.querySelector(`[data-likert-group="${item.key}"]`)?.closest(".likert-item");
-            if (!checked) {
-              if (groupContainer) {
-                groupContainer.classList.add("bg-rose-50", "ring-1", "ring-inset", "ring-rose-400");
-              }
-              hasError = true;
-              likertValues[item.key] = "";
-            } else {
-              likertValues[item.key] = checked.value;
-            }
-          });
-
-          items.push({
-            responsable,
-            area: "",
-            nivel,
-            stakeholder,
-            piensa: piensaEl.value.trim(),
-            adkarHoy: adkarHoyEl.value,
-            adkarObjetivo: adkarObjetivoEl.value,
-            necesita: necesitaEl.value.trim(),
-            ...likertValues
-          });
+        if (!adkarHoyEl.value) {
+          adkarHoyEl.classList.add("border-rose-500", "ring-2", "ring-rose-200");
+          hasError = true;
         }
+        if (!adkarObjetivoEl.value) {
+          adkarObjetivoEl.classList.add("border-rose-500", "ring-2", "ring-rose-200");
+          hasError = true;
+        }
+
+        const likertValues = {};
+        LIKERT_ITEMS.forEach(item => {
+          const checked = row.querySelector(`input[name="likert_${idx}_${item.key}"]:checked`);
+          const groupContainer = row.querySelector(`[data-likert-group="${item.key}"]`)?.closest(".likert-item");
+          if (!checked) {
+            if (groupContainer) {
+              groupContainer.classList.add("bg-rose-50", "ring-1", "ring-inset", "ring-rose-400");
+            }
+            hasError = true;
+            likertValues[item.key] = "";
+          } else {
+            likertValues[item.key] = checked.value;
+          }
+        });
+
+        items.push({
+          responsable,
+          area: "",
+          nivel,
+          stakeholder,
+          piensa: piensaEl.value.trim(),
+          adkarHoy: adkarHoyEl.value,
+          adkarObjetivo: adkarObjetivoEl.value,
+          necesita: necesitaEl.value.trim(),
+          ...likertValues
+        });
       });
 
       if (hasError) {
-        showStatus("Completa los campos obligatorios marcados en rojo (ADKAR hoy, ADKAR objetivo, escala 1–5 o motivo de 'No aplica').", "error");
+        showStatus("Completa los campos obligatorios marcados en rojo (ADKAR hoy, ADKAR objetivo y escala 1–5).", "error");
         return null;
       }
 
