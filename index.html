@@ -138,8 +138,8 @@
         <div class="lg:py-2.5 lg:px-3.5 italic flex items-center">Ejemplos de terreno y tiempo para probar</div>
       </div>
 
-      <!-- Filas de stakeholders -->
-      <div id="stakeholdersContainer" class="divide-y divide-slate-300/80"></div>
+      <!-- Bloques diferenciados de stakeholders -->
+      <div id="stakeholdersContainer" class="bg-[#E9EEF4] p-3 sm:p-4 space-y-4"></div>
 
       <!-- Pie con envío -->
       <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 rounded-b-xl flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
@@ -198,10 +198,34 @@
     const WEBHOOK_URL = "https://bbc9510525b34bc0a2754ed9dc8b02.24.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/28/workflows/a0d70a33caf546d49a039dfafe6c1cf1/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=JDTqKyBCNN3tKe2iaNwRMlK0FWgfH3f2sGbouT54FRc";
 
     const STAKEHOLDERS = [
-      "Gerentes generales y gerentes de primera línea",
-      "Profesionales y mandos medios",
-      "Trabajadores y subcontratistas",
-      "Clientes"
+      {
+        name: "Gerentes generales y gerentes de primera línea",
+        accent: "border-l-[#1B2A4A]",
+        cardBg: "bg-white",
+        subHeaderBg: "bg-[#EEF3F8]",
+        pillClass: "bg-[#1B2A4A] text-white"
+      },
+      {
+        name: "Profesionales y mandos medios",
+        accent: "border-l-[#39517A]",
+        cardBg: "bg-[#F8FAFD]",
+        subHeaderBg: "bg-[#E2EBF4]",
+        pillClass: "bg-[#39517A] text-white"
+      },
+      {
+        name: "Trabajadores y subcontratistas",
+        accent: "border-l-[#5B769E]",
+        cardBg: "bg-white",
+        subHeaderBg: "bg-[#ECF1F6]",
+        pillClass: "bg-[#5B769E] text-white"
+      },
+      {
+        name: "Clientes",
+        accent: "border-l-[#2C4C6E]",
+        cardBg: "bg-[#F8FAFD]",
+        subHeaderBg: "bg-[#DCE7F2]",
+        pillClass: "bg-[#2C4C6E] text-white"
+      }
     ];
 
     const ADKAR_HOY = ["Conciencia", "Deseo", "Conocimiento", "Habilidad", "Reforzamiento"];
@@ -245,10 +269,10 @@
       badge.textContent = `${count} / 5 respondidas`;
       badge.className = count === 5
         ? "likert-progress text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200"
-        : "likert-progress text-[10px] font-medium px-2 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200";
+        : "likert-progress text-[10px] font-medium px-2 py-0.5 rounded bg-white text-slate-600 border border-slate-200";
     }
 
-    function buildLikertSubtable(rowIndex) {
+    function buildLikertSubtable(st, rowIndex) {
       const rowsHtml = LIKERT_ITEMS.map(item => `
         <div class="likert-item flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-4 py-2 bg-white border-t border-slate-200/80 transition">
           <div class="flex items-center gap-2.5 min-w-0">
@@ -282,12 +306,12 @@
 
       return `
         <div class="rounded-lg border border-slate-200 overflow-hidden">
-          <div class="px-4 py-2 bg-[#EEF3F8] flex flex-wrap items-center justify-between gap-2">
+          <div class="px-4 py-2 ${st.subHeaderBg} flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2 text-[11px] font-semibold text-[#1B2A4A]">
-              <span>Escala Likert (1–5) · Reportabilidad</span>
+              <span>Escala Likert (1–5) · ${st.name}</span>
               <span class="text-rose-600">*</span>
             </div>
-            <span class="likert-progress text-[10px] font-medium px-2 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">
+            <span class="likert-progress text-[10px] font-medium px-2 py-0.5 rounded bg-white text-slate-600 border border-slate-200">
               0 / 5 respondidas
             </span>
           </div>
@@ -303,17 +327,24 @@
       }
     }
 
-    function createRowElement(stakeholderName, rowIndex) {
+    function createRowElement(st, rowIndex) {
+      const total = STAKEHOLDERS.length;
+      const codeNum = String(rowIndex + 1).padStart(2, "0");
+
       const wrapper = document.createElement("div");
-      wrapper.className = "data-row bg-white border-l-4 border-l-[#1B2A4A] transition";
+      wrapper.className = `data-row ${st.cardBg} rounded-xl border border-slate-200/90 shadow-xs border-l-4 ${st.accent} overflow-hidden transition`;
       wrapper.dataset.nivel = "General";
-      wrapper.dataset.stakeholder = stakeholderName;
+      wrapper.dataset.stakeholder = st.name;
       wrapper.dataset.index = rowIndex;
 
       wrapper.innerHTML = `
         <div class="main-row p-4 lg:p-0 transition grid grid-cols-1 gap-3 lg:gap-0 lg:grid-cols-[1.45fr_76px_1.8fr_1.15fr_1.15fr_1.8fr] lg:divide-x lg:divide-slate-200 items-stretch">
-          <div class="lg:py-3 lg:px-4 flex items-center">
-            <div class="text-xs font-semibold text-[#1B2A4A] leading-snug">${stakeholderName}</div>
+          <div class="lg:py-3 lg:px-4 flex flex-col justify-center gap-1">
+            <div class="flex items-center gap-2">
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${st.pillClass}">${codeNum} / ${String(total).padStart(2, "0")}</span>
+              <span class="text-[10px] font-medium uppercase tracking-wider text-slate-400">Stakeholder</span>
+            </div>
+            <div class="text-xs font-semibold text-[#1B2A4A] leading-snug">${st.name}</div>
           </div>
 
           <div class="lg:py-3 lg:px-2 flex lg:justify-center items-center gap-2">
@@ -350,15 +381,15 @@
         </div>
 
         <!-- Subtabla Likert corporativa -->
-        <div class="likert-section bg-slate-50/70 border-t border-slate-200 px-4 py-3">
-          ${buildLikertSubtable(rowIndex)}
+        <div class="likert-section bg-slate-50/75 border-t border-slate-200 px-4 py-3">
+          ${buildLikertSubtable(st, rowIndex)}
         </div>
 
         <!-- Motivo No aplica -->
         <div class="na-reason-box hidden px-4 py-3 bg-amber-50 border-t border-amber-200">
           <div class="flex flex-col sm:flex-row sm:items-center gap-2">
             <label class="text-xs font-semibold text-amber-900 shrink-0">
-              ¿Por qué no aplica "${stakeholderName}"? <span class="text-rose-600">*</span>
+              ¿Por qué no aplica "${st.name}"? <span class="text-rose-600">*</span>
             </label>
             <input type="text" name="naReason"
               oninput="this.classList.remove('border-rose-500','ring-2','ring-rose-200')"
