@@ -22,9 +22,9 @@
     textarea { field-sizing: content; min-height: 38px; }
   </style>
 </head>
-<body class="bg-[#F4F6F9] text-slate-800 antialiased min-h-screen py-4 px-3 sm:px-5">
+<body class="bg-[#F4F6F9] text-slate-800 antialiased min-h-screen py-3 px-2.5 sm:px-4">
 
-  <div class="max-w-7xl mx-auto space-y-3">
+  <div class="w-full max-w-[1520px] mx-auto space-y-2.5">
 
     <!-- Alerta superior (errores de validación / mensajes) con cruz para cerrar -->
     <div id="topStatusMsg" class="hidden p-3.5 rounded-xl text-xs font-medium flex items-start justify-between gap-3 shadow-xs">
@@ -38,9 +38,9 @@
     </div>
 
     <!-- Encabezado compacto + botón Guía ADKAR -->
-    <header class="bg-white rounded-xl shadow-xs border border-slate-200/80 px-5 py-3.5 relative overflow-hidden">
+    <header class="bg-white rounded-xl shadow-xs border border-slate-200/80 px-4 sm:px-5 py-3 relative overflow-hidden">
       <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#1B2A4A] via-[#39517A] to-[#AFC2DA]"></div>
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div>
           <div class="flex items-center gap-2">
             <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[#E6EEF6] text-[#1B2A4A]">Paso 2</span>
@@ -131,7 +131,7 @@
     </header>
 
     <!-- Paso 1: Solo Nombre y Apellido -->
-    <section class="bg-white rounded-xl shadow-xs border border-slate-200/80 px-5 py-3.5">
+    <section class="bg-white rounded-xl shadow-xs border border-slate-200/80 px-4 sm:px-5 py-3">
       <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 max-w-xl">
         <label for="responsable" class="text-xs font-semibold text-[#1B2A4A] shrink-0">
           1. Nombre y Apellido <span class="text-rose-500">*</span>
@@ -175,29 +175,12 @@
       </div>
 
       <!-- Filas fijas de stakeholders -->
-      <div id="stakeholdersContainer" class="divide-y divide-slate-200 rounded-b-xl overflow-hidden"></div>
-    </section>
-
-    <!-- Pregunta obligatoria de cierre + envío -->
-    <section class="bg-white rounded-xl shadow-xs border border-slate-200 overflow-hidden">
-      <div class="p-5">
-        <label for="queCambiar" class="block text-xs font-semibold text-[#1B2A4A] mb-1.5">
-          3. ¿Qué es lo que vamos a cambiar? <span class="text-rose-500">*</span>
-        </label>
-        <textarea
-          id="queCambiar"
-          rows="3"
-          required
-          oninput="this.classList.remove('border-rose-500','ring-2','ring-rose-200')"
-          placeholder="Describe brevemente qué es lo que vamos a cambiar..."
-          class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs resize-y focus:outline-none focus:ring-2 focus:ring-[#1B2A4A]/20 focus:border-[#1B2A4A]"
-        ></textarea>
-      </div>
+      <div id="stakeholdersContainer" class="divide-y divide-slate-200"></div>
 
       <!-- Pie con envío -->
-      <div class="px-5 py-3 bg-slate-50/80 border-t border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+      <div class="px-4 sm:px-5 py-3 bg-slate-50/80 border-t border-slate-200 rounded-b-xl flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         <p class="text-[11px] text-slate-500">
-          <span class="text-rose-500 font-bold">*</span> Obligatorios: <strong>Nombre y Apellido</strong>, <strong>Nivel ADKAR hoy</strong>, <strong>¿Dónde queremos que esté?</strong> (o motivo de <strong>No aplica</strong>) y <strong>¿Qué es lo que vamos a cambiar?</strong>
+          <span class="text-rose-500 font-bold">*</span> Obligatorios: <strong>Nombre y Apellido</strong>, <strong>Nivel ADKAR hoy</strong> y <strong>¿Dónde queremos que esté?</strong> (o motivo de <strong>No aplica</strong>).
         </p>
 
         <button
@@ -404,14 +387,8 @@
 
     function resetSurveyForm() {
       const responsableEl = document.getElementById("responsable");
-      const queCambiarEl = document.getElementById("queCambiar");
-
       responsableEl.value = "";
       responsableEl.classList.remove("border-rose-500", "ring-2", "ring-rose-200");
-
-      queCambiarEl.value = "";
-      queCambiarEl.style.height = "";
-      queCambiarEl.classList.remove("border-rose-500", "ring-2", "ring-rose-200");
 
       hideStatus();
       renderStakeholders();
@@ -428,9 +405,6 @@
         responsableEl.focus();
         return null;
       }
-
-      const queCambiarEl = document.getElementById("queCambiar");
-      const queCambiar = queCambiarEl.value.trim();
 
       const rows = document.querySelectorAll(".data-row");
       const items = [];
@@ -450,7 +424,7 @@
           }
           items.push({
             responsable,
-            area: queCambiar,
+            area: "",
             nivel,
             stakeholder,
             piensa: `NO APLICA: ${reason}`,
@@ -475,7 +449,7 @@
 
           items.push({
             responsable,
-            area: queCambiar,
+            area: "",
             nivel,
             stakeholder,
             piensa: piensaEl.value.trim(),
@@ -486,13 +460,8 @@
         }
       });
 
-      if (!queCambiar) {
-        queCambiarEl.classList.add("border-rose-500", "ring-2", "ring-rose-200");
-        hasError = true;
-      }
-
       if (hasError) {
-        showStatus("Completa los campos obligatorios marcados en rojo (Nivel ADKAR hoy, ¿Dónde queremos que esté?, motivo de 'No aplica' y '¿Qué es lo que vamos a cambiar?').", "error");
+        showStatus("Completa los campos obligatorios marcados en rojo (Nivel ADKAR hoy, ¿Dónde queremos que esté? o motivo de 'No aplica').", "error");
         return null;
       }
 
